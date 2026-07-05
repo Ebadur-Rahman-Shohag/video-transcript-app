@@ -7,9 +7,12 @@ A self-hosted web app that turns speech in your videos into readable text. It us
 ## Features
 
 - **Video upload** — Drop in a video file from your browser
+- **Language and model options** — Auto-detect language or pick one; choose Whisper model per job
 - **Automatic transcription** — Speech is extracted with FFmpeg and transcribed with Whisper
-- **Live progress** — Watch each stage as your job runs
+- **Live progress** — Watch each stage as your job runs, with ETA and cancel support
 - **Interactive transcript** — Click a line to jump to that moment in the video
+- **VTT captions** — Toggle subtitles in the video player while watching
+- **Job history** — Browse and reopen past transcripts (transcript and downloads preserved)
 - **Multiple formats** — Download as TXT, SRT, or VTT
 - **Self-hosted** — You control the data; nothing is sent to a third-party service
 
@@ -122,23 +125,36 @@ Smaller models are faster but less accurate. `base` is a good starting point for
 
 ```
 video-transcript-app/
-├── frontend/              # React UI
-├── backend/               # Express API and file uploads
-├── transcription-service/ # FastAPI + faster-whisper
-├── docker-compose.yml     # Docker setup (coming soon)
-├── RUNNING.md             # Detailed local dev guide
-└── Video_Transcript_App_Blueprint.md
+├── frontend/src/
+│   ├── features/transcripts/   # Transcript feature (pages, hooks, API, components)
+│   └── shared/                 # Shared UI, axios client, utilities
+├── backend/src/
+│   ├── features/transcripts/   # Transcript routes, controller, service, model
+│   └── shared/                 # DB config, file I/O, Python client
+├── transcription-service/      # FastAPI + faster-whisper
+├── RUNNING.md                  # Detailed local dev guide
+└── README.md
 ```
 
 ## API overview
 
-The backend exposes a small REST API under `/api/transcripts`:
+The backend exposes a REST API under `/api/transcripts`:
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/transcripts` | Upload a video and start a job |
+| `GET` | `/api/transcripts` | List jobs (paginated; optional `status`, `page`, `limit` query params) |
+| `POST` | `/api/transcripts` | Upload a video and start a job (multipart: `video`, optional `language`, `whisperModel`) |
+| `POST` | `/api/transcripts/:id/cancel` | Cancel an in-progress job |
 | `GET` | `/api/transcripts/:id` | Get job status and progress |
 | `GET` | `/api/transcripts/:id/result` | Get the finished transcript |
+
+**Upload options (multipart form fields):**
+
+| Field | Description |
+|-------|-------------|
+| `video` | Video file (required) |
+| `language` | ISO language code (optional; omit or use auto-detect) |
+| `whisperModel` | Model size: `tiny`, `base`, `small`, `medium`, `large-v3` (optional; defaults to env) |
 
 ## Contributing
 

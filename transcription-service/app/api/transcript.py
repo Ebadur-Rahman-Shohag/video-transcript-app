@@ -34,6 +34,8 @@ async def transcribe_async(
     background_tasks: BackgroundTasks,
     video: UploadFile = File(...),
     job_id: str = Form(...),
+    language: str | None = Form(None),
+    model: str | None = Form(None),
 ):
     if not video.content_type or not video.content_type.startswith("video/"):
         raise HTTPException(status_code=400, detail="File must be a video")
@@ -44,10 +46,14 @@ async def transcribe_async(
     content = await video.read()
     saved_path.write_bytes(content)
 
+    normalized_language = language if language and language != "auto" else None
+
     background_tasks.add_task(
         transcript_service.process_video_async,
         job_id,
         str(saved_path),
+        normalized_language,
+        model,
     )
 
     return AsyncJobResponse(jobId=job_id, status="processing")

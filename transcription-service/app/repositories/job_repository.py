@@ -8,6 +8,25 @@ def update_progress(job_id: str, progress: float, stage: str) -> None:
     )
 
 
+def is_cancelled(job_id: str) -> bool:
+    doc = get_jobs_collection().find_one({"jobId": job_id}, {"status": 1})
+    return doc is not None and doc.get("status") == "cancelled"
+
+
+def set_cancelled(job_id: str) -> None:
+    get_jobs_collection().update_one(
+        {"jobId": job_id},
+        {
+            "$set": {
+                "status": "cancelled",
+                "progress": 0,
+                "stage": "cancelled",
+                "error": "Cancelled by user",
+            }
+        },
+    )
+
+
 def set_completed(job_id: str, result: dict) -> None:
     get_jobs_collection().update_one(
         {"jobId": job_id},

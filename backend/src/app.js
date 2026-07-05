@@ -2,8 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
 
-const transcriptRoutes = require("./routes/transcript.routes");
-const { TranscriptError } = require("./services/transcript.service");
+const transcriptRoutes = require("./features/transcripts/transcript.routes");
+const { TranscriptError } = require("./features/transcripts/transcript.service");
 
 const app = express();
 
