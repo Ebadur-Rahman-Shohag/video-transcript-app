@@ -1,0 +1,22 @@
+# Video Transcript App — Docker Compose skeleton
+# Full service definitions will be added during deployment setup.
+
+services:
+  frontend:
+    # React + Vite (future)
+    profiles: ["future"]
+
+  backend:
+    # Express API (future)
+    profiles: ["future"]
+
+  transcription-service:
+    # FastAPI + faster-whisper (future)
+    profiles: ["future"]
+
+  mongodb:
+    # Optional job/metadata storage (future)
+    profiles: ["future"]
+
+  # redis:
+  #   Queue processing (future — Redis + BullMQ)

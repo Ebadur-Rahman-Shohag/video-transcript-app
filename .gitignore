@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Python
+transcription-service/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Transcription service runtime files
+transcription-service/temp/*
+!transcription-service/temp/.gitkeep
+transcription-service/models/*
+!transcription-service/models/.gitkeep
+
+# Backend uploads
+backend/src/uploads/videos/*
+!backend/src/uploads/videos/.gitkeep
+backend/src/uploads/audios/*
+!backend/src/uploads/audios/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
